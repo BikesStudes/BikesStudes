@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Bikes Studio - Premium Bicycle Solutions in Santa Catarina</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 180px 2rem 100px;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><path d="M0,300 Q300,100 600,300 T1200,300 L1200,600 L0,600 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
+            line-height: 1.8;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #ffd700;
+            color: #333;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease 0.4s both;
+            font-size: 1.1rem;
+        }
+
+        .cta-button:hover {
+            background: #ffed4e;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        section {
+            padding: 80px 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #1e3c72;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .about-content {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: #555;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: justify;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border-top: 4px solid #667eea;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: #667eea;
+        }
+
+        .service-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: #1e3c72;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .advantage-card {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+
+        .advantage-card:hover {
+            transform: scale(1.05);
+        }
+
+        .advantage-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .advantage-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #1e3c72;
+        }
+
+        .advantage-card p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .process-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 2rem;
+            margin: 0;
+            max-width: 100%;
+        }
+
+        .process-section .section-title {
+            color: white;
+        }
+
+        .process-section .section-title::after {
+            background: white;
+        }
+
+        .process-section .section-subtitle {
+            color: rgba(255,255,255,0.9);
+        }
+
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .process-step {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            position: relative;
+            padding: 2rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .step-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #ffd700;
+            margin-bottom: 1rem;
+        }
+
+        .process-step h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .process-step p {
+            line-height: 1.6;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .arrow {
+            font-size: 2rem;
+            color: #ffd700;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 3rem auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 50px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .contact-info {
+            background: #f8f9fa;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .contact-details {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            text-align: center;
+        }
+
+        .contact-item-icon {
+            font-size: 2.5rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .contact-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #1e3c72;
+        }
+
+        .contact-item p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .contact-item a {
+            color: #667eea;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: #764ba2;
+        }
+
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .gallery-section {
+            background: #f8f9fa;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            height: 300px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item:hover::before {
+            background: rgba(0,0,0,0.4);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .process-steps {
+                flex-direction: column;
+            }
+
+            .arrow {
+                transform: rotate(90deg);
+                margin: 1rem 0;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .contact-details {
+                flex-direction: column;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Dr. Bikes Studio</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#process">Process</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Premium Bicycle Solutions in Santa Catarina</h1>
+            <p>Your trusted partner for professional cycling equipment, expert maintenance services, and comprehensive bike solutions. We combine passion with expertise to deliver excellence in every pedal stroke.</p>
+            <a href="#contact" class="cta-button">Start Your Journey</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">Who We Are</h2>
+        <p class="section-subtitle">Building cycling excellence since our foundation</p>
+        <div class="about-content">
+            <p>Dr. Bikes Studio Ltd. is a premier sporting goods and bicycle retailer based in Jaraguá do Sul, Santa Catarina, Brazil. We specialize in providing high-quality bicycles, accessories, and professional maintenance services to cycling enthusiasts of all levels. Our commitment to excellence has established us as a trusted name in the regional cycling community.</p>
+            
+            <p style="margin-top: 1.5rem;">Under the leadership of Jean Michel Dalpra, our team combines decades of industry experience with a genuine passion for cycling. We understand that every cyclist has unique needs, whether you're a weekend recreational rider, a competitive athlete, or someone seeking reliable transportation solutions.</p>
+            
+            <p style="margin-top: 1.5rem;">Our comprehensive approach encompasses everything from helping you select the perfect bike to ensuring it performs optimally throughout its lifetime. We pride ourselves on building lasting relationships with our customers, supporting their cycling journeys every step of the way.</p>
+            
+            <p style="margin-top: 1.5rem;">Located in the heart of Santa Catarina, we serve the local community and beyond with dedication, expertise, and an unwavering commitment to quality. At Dr. Bikes Studio, cycling isn't just our business—it's our passion, and we're here to share it with you.</p>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2 class="section-title">Our Expert Services</h2>
+        <p class="section-subtitle">Comprehensive solutions for all your cycling needs</p>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🚴</div>
+                <h3>Premium Bicycle Sales</h3>
+                <p>We offer an extensive selection of high-quality bicycles from leading manufacturers, carefully curated to meet diverse riding styles and preferences. Our expert team provides personalized consultations to help you find the perfect bike that matches your goals, budget, and riding requirements, ensuring you make an informed investment in your cycling future.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🔧</div>
+                <h3>Professional Maintenance & Repair</h3>
+                <p>Our certified technicians provide comprehensive maintenance and repair services using state-of-the-art equipment and genuine parts. From routine tune-ups to complex mechanical issues, we ensure your bicycle operates at peak performance and safety. We diagnose problems accurately and provide transparent recommendations, keeping you informed throughout the entire service process.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🎯</div>
+                <h3>Custom Accessories & Upgrades</h3>
+                <p>Enhance your cycling experience with our extensive range of premium accessories, components, and upgrade options. We stock everything from essential safety gear to performance-enhancing components, carefully selected for quality and reliability. Our team provides expert guidance on accessory selection and professional installation services to optimize your bike's functionality and your riding comfort.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery-section">
+        <h2 class="section-title">What Sets Us Apart</h2>
+        <p class="section-subtitle">Excellence in every aspect of our service</p>
+        <div class="advantages-grid">
+            <div class="advantage-card">
+                <div class="advantage-icon">⭐</div>
+                <h3>Unmatched Expertise</h3>
+                <p>Our team brings years of specialized knowledge and hands-on experience in the cycling industry. We stay current with the latest technologies, trends, and best practices to provide you with expert advice and superior service that you can trust and rely upon.</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon">💎</div>
+                <h3>Quality Guaranteed</h3>
+                <p>We partner exclusively with reputable manufacturers and suppliers who share our commitment to excellence. Every product we sell and every service we provide meets our rigorous quality standards, ensuring you receive reliable, durable solutions that deliver lasting value and performance.</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon">🤝</div>
+                <h3>Customer-Centric Approach</h3>
+                <p>Your satisfaction and success are our top priorities. We take time to understand your unique needs, provide personalized recommendations, and offer ongoing support long after your purchase. Our relationship with you extends beyond transactions—we're your long-term partners in cycling.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="process-section">
+        <h2 class="section-title">Our Working Process</h2>
+        <p class="section-subtitle">A streamlined approach to exceptional service</p>
+        <div class="process-steps">
+            <div class="process-step">
+                <div class="step-number">01</div>
+                <h3>Consultation & Assessment</h3>
+                <p>We begin by understanding your specific needs, preferences, and goals through detailed consultation. Our experts assess your requirements and provide tailored recommendations based on your riding style, experience level, and budget considerations.</p>
+            </div>
+            <div class="arrow">→</div>
+            <div class="process-step">
+                <div class="step-number">02</div>
+                <h3>Solution Development</h3>
+                <p>Based on our assessment, we develop a customized solution that perfectly addresses your needs. Whether selecting the ideal bicycle, planning maintenance services, or choosing accessories, we ensure every recommendation aligns with your objectives and delivers optimal value.</p>
+            </div>
+            <div class="arrow">→</div>
+            <div class="process-step">
+                <div class="step-number">03</div>
+                <h3>Implementation & Support</h3>
+                <p>We execute the agreed solution with precision and professionalism, keeping you informed throughout the process. After completion, we provide comprehensive guidance, follow-up support, and remain available to assist with any questions or future needs that may arise.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="section-subtitle">Let's start your cycling journey together</p>
+        <div class="contact-form">
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+55 (XX) XXXXX-XXXX">
+                </div>
+                <div class="form-group">
+                    <label for="message">How Can We Help You?</label>
+                    <textarea id="message" name="message" required placeholder="Tell us about your cycling needs or questions..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="contact-info">
+        <h2 class="section-title">Visit Us</h2>
+        <p class="section-subtitle">We're here to serve you</p>
+        <div class="contact-details">
+            <div class="contact-item">
+                <div class="contact-item-icon">📍</div>
+                <h3>Our Location</h3>
+                <p>Jaraguá do Sul<br>Santa Catarina, Brazil</p>
+            </div>
+            <div class="contact-item">
+                <div class="contact-item-icon">✉️</div>
+                <h3>Email Us</h3>
+                <p><a href="mailto:info@drbikesstudio.info">info@drbikesstudio.info</a></p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Dr. Bikes Studio Ltd. All rights reserved. | Jaraguá do Sul, Santa Catarina, Brazil</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Principal: Jean Michel Dalpra</p>
+    </footer>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will contact you shortly.');
+            this.reset();
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
